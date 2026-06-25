@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Avelar Fotografia - Álbuns Românticos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Avelar</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Carrossel -->
+  <section class="hero">
+    <div class="swiper carrossel-principal">
+      <div class="swiper-wrapper" id="carrossel-wrapper"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+    <div class="hero-texto">
+      <h2>Registros que aquecem o coração</h2>
+      <p>Fotografia autoral, romântica e sensível.</p>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="manifesto">
+    <div class="container">
+      <p class="manifesto-texto">“Acredito que cada momento é uma obra de arte esperando para ser capturada. Minha missão é registrar a autenticidade, a emoção e a beleza dos seus momentos mais especiais.”</p>
+      <p class="manifesto-autora">— Avelar</p>
+    </div>
+  </section>
+
+  <!-- Filtros e grid de álbuns -->
+  <section class="filtro-categorias" id="albuns">
+    <div class="container">
+      <h3 class="section-title">Meus álbuns</h3>
+      <div class="categoria-botoes" id="categoria-botoes">
+        <button data-cat="todos" class="ativo">Todos</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grade-albuns">
+    <div class="container">
+      <div class="grid" id="grid-albuns"></div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="depoimentos">
+    <div class="container">
+      <h3 class="section-title">O que dizem por aí</h3>
+      <div class="depoimentos-grid">
+        <div class="depoimento"><p>"As fotos ficaram eternizadas com toda sensibilidade que queríamos. Recomendo demais!"</p><span>— Mariana S.</span></div>
+        <div class="depoimento"><p>"Cada álbum conta uma história. Amei o cuidado com os detalhes."</p><span>— Fernanda L.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-contato">
+    <div class="container">
+      <h3>Pronta para eternizar seus momentos?</h3>
+      <a href="https://wa.me/5511999999999" class="btn btn-whats" target="_blank">Vamos conversar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Avelar Fotografia • Alma romântica em cada clique</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Dados estáticos de exemplo (você pode substituir pelos seus álbuns)
+  let albuns = [
+    { id: 1, titulo: "Ensaio Romântico - Buscapé", data: "Março, 2025", categoria: "ensaio", destaque: true, ordem: 1, capa: "https://picsum.photos/id/20/600/450", fotos: ["https://picsum.photos/id/20/800/600"] },
+    { id: 2, titulo: "Casamento Isabela + Lucas", data: "Fevereiro, 2025", categoria: "casamento", destaque: true, ordem: 2, capa: "https://picsum.photos/id/30/600/450", fotos: ["https://picsum.photos/id/30/800/600"] },
+    { id: 3, titulo: "Família Sorriso", data: "Janeiro, 2025", categoria: "familia", destaque: false, ordem: 3, capa: "https://picsum.photos/id/40/600/450", fotos: ["https://picsum.photos/id/40/800/600"] }
+  ];
+
+  let fotosCarrossel = [
+    "https://picsum.photos/id/15/1600/800",
+    "https://picsum.photos/id/22/1600/800",
+    "https://picsum.photos/id/35/1600/800"
+  ];
+
+  function inicializarCarrossel() {
+    if (!fotosCarrossel.length) return;
+    const wrapper = document.getElementById('carrossel-wrapper');
+    wrapper.innerHTML = fotosCarrossel.map(url => `<div class="swiper-slide"><img src="${url}" alt="carrossel"></div>`).join('');
+    new Swiper('.carrossel-principal', {
+      loop: true, autoplay: { delay: 4000 }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+    });
+  }
+
+  function renderizarAlbuns(albunsParaRender) {
+    const grid = document.getElementById('grid-albuns');
+    if (!grid) return;
+    grid.innerHTML = albunsParaRender.map(album => `
+      <div class="card-album" data-id="${album.id}">
+        <img src="${album.capa}" alt="${album.titulo}" loading="lazy">
+        <div class="card-info"><h3>${album.titulo}</h3><div class="categoria">${album.categoria}</div><div class="data">${album.data}</div></div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.card-album').forEach(card => {
+      card.addEventListener('click', () => alert('Página do álbum em breve. Clique aqui para ver as fotos.'));
+    });
+  }
+
+  function configurarFiltros() {
+    const botoesDiv = document.getElementById('categoria-botoes');
+    const categorias = [...new Set(albuns.map(a => a.categoria))];
+    categorias.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.dataset.cat = cat;
+      btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      botoesDiv.appendChild(btn);
+    });
+    botoesDiv.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        document.querySelectorAll('.categoria-botoes button').forEach(btn => btn.classList.remove('ativo'));
+        e.target.classList.add('ativo');
+        const catSelecionada = e.target.dataset.cat;
+        const filtrados = catSelecionada === 'todos' ? albuns : albuns.filter(a => a.categoria === catSelecionada);
+        renderizarAlbuns(filtrados);
+      }
+    });
+  }
+
+  function carregarHome() {
+    const ordenados = [...albuns].sort((a,b) => { if (a.destaque !== b.destaque) return a.destaque ? -1 : 1; return (a.ordem || 999) - (b.ordem || 999); });
+    renderizarAlbuns(ordenados);
+    configurarFiltros();
+    inicializarCarrossel();
+  }
+
+  // Menu mobile
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (toggle) toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+    carregarHome();
+  });
+</script>
+</body>
+</html>

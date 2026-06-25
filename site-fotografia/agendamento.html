@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamento - Avelar Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcf8;
+      color: #2c2a27;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(254, 252, 248, 0.98);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid #f0e5da;
+    }
+
+    header .container-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #2c2a27;
+      text-decoration: none;
+    }
+
+    .logo a:hover {
+      opacity: 0.7;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4a3b32;
+      font-weight: 450;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #b28b6f;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2rem 0 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #4a3b32;
+    }
+
+    .hero p {
+      color: #7f6b5a;
+      margin-top: 0.5rem;
+    }
+
+    /* Card principal */
+    .agendamento-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0e5da;
+    }
+
+    /* Seção de serviços */
+    .servicos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .servico-option {
+      background: #fefaf5;
+      border: 1.5px solid #e6dfd8;
+      border-radius: 20px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .servico-option:hover {
+      border-color: #b28b6f;
+      background: #fff5ed;
+    }
+
+    .servico-option.selecionado {
+      border-color: #b28b6f;
+      background: #fff5ed;
+      box-shadow: 0 4px 12px rgba(178, 139, 111, 0.15);
+    }
+
+    .servico-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .servico-nome {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #4a3b32;
+    }
+
+    .servico-preco {
+      font-weight: 700;
+      color: #b28b6f;
+      font-size: 1.1rem;
+    }
+
+    .servico-descricao {
+      color: #7f6b5a;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .servico-duracao {
+      font-size: 0.8rem;
+      color: #a88f7a;
+    }
+
+    /* Formulário */
+    .form-section {
+      margin-bottom: 2rem;
+    }
+
+    .form-section h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #b28b6f;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #4a3b32;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #e6dfd8;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: #fefcf8;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #b28b6f;
+    }
+
+    /* Horários */
+    .horarios-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    .horario-btn {
+      background: #fefaf5;
+      border: 1.5px solid #e6dfd8;
+      border-radius: 12px;
+      padding: 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #4a3b32;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .horario-btn:hover {
+      border-color: #b28b6f;
+      background: #fff5ed;
+    }
+
+    .horario-btn.selecionado {
+      background: #b28b6f;
+      border-color: #b28b6f;
+      color: white;
+    }
+
+    /* Botão */
+    .btn-confirmar {
+      width: 100%;
+      background: #b28b6f;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+    }
+
+    .btn-confirmar:hover {
+      background: #9a7459;
+      transform: translateY(-2px);
+    }
+
+    /* Mensagens */
+    .mensagem-sucesso {
+      background: #e0f5e8;
+      color: #2e7d5e;
+      padding: 1rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      display: none;
+    }
+
+    .mensagem-erro {
+      background: #fef2f0;
+      color: #c2410c;
+      padding: 1rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e1b19;
+      color: #bcafa4;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: white;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      }
+      nav ul.show {
+        display: flex;
+      }
+      .horarios-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .agendamento-card {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .horarios-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container-header">
+    <div class="logo"><a href="index.html">Avelar</a></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero">
+      <h1>Agende sua Sessão</h1>
+      <p>Escolha o serviço, data e horário que melhor se adequam a você</p>
+    </div>
+
+    <div class="agendamento-card">
+      <div id="mensagem-sucesso" class="mensagem-sucesso"></div>
+      <div id="mensagem-erro" class="mensagem-erro"></div>
+
+      <form id="form-agendamento">
+        <!-- Seção: Selecione o Serviço -->
+        <div class="form-section">
+          <h3>📷 Selecione o Serviço *</h3>
+          <div class="servicos-grid" id="servicos-grid">
+            <!-- Serviços serão carregados aqui -->
+          </div>
+          <input type="hidden" id="servico-selecionado" value="">
+        </div>
+
+        <!-- Seção: Data da Sessão -->
+        <div class="form-section">
+          <h3>📅 Data da Sessão *</h3>
+          <div class="form-group">
+            <input type="date" id="data-sessao" required>
+          </div>
+        </div>
+
+        <!-- Seção: Horário da Sessão -->
+        <div class="form-section">
+          <h3>⏰ Horário da Sessão *</h3>
+          <div class="horarios-grid" id="horarios-grid">
+            <button type="button" class="horario-btn" data-horario="09:00">09:00</button>
+            <button type="button" class="horario-btn" data-horario="09:30">09:30</button>
+            <button type="button" class="horario-btn" data-horario="10:00">10:00</button>
+            <button type="button" class="horario-btn" data-horario="10:30">10:30</button>
+            <button type="button" class="horario-btn" data-horario="11:00">11:00</button>
+            <button type="button" class="horario-btn" data-horario="11:30">11:30</button>
+            <button type="button" class="horario-btn" data-horario="14:00">14:00</button>
+            <button type="button" class="horario-btn" data-horario="14:30">14:30</button>
+            <button type="button" class="horario-btn" data-horario="15:00">15:00</button>
+            <button type="button" class="horario-btn" data-horario="15:30">15:30</button>
+            <button type="button" class="horario-btn" data-horario="16:00">16:00</button>
+            <button type="button" class="horario-btn" data-horario="16:30">16:30</button>
+            <button type="button" class="horario-btn" data-horario="17:00">17:00</button>
+          </div>
+          <input type="hidden" id="horario-selecionado" value="">
+        </div>
+
+        <!-- Seção: Seus Dados -->
+        <div class="form-section">
+          <h3>📝 Seus Dados</h3>
+          <div class="form-group">
+            <label>Nome Completo *</label>
+            <input type="text" id="nome-cliente" placeholder="Seu nome completo" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="email-cliente" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Telefone (WhatsApp) *</label>
+            <input type="tel" id="telefone-cliente" placeholder="(00) 00000-0000" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-confirmar">Confirmar Agendamento</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Avelar Fotografia • Alma romântica em cada clique</p>
+  </div>
+</footer>
+
+<script>
+  let servicos = [];
+  let servicoSelecionadoId = null;
+  let horarioSelecionado = null;
+
+  // Carregar serviços do localStorage
+  function carregarServicos() {
+    const saved = localStorage.getItem('avelarServicos');
+    if (saved) {
+      servicos = JSON.parse(saved);
+    } else {
+      // Dados padrão
+      servicos = [
+        { id: 1, nome: "Sessão de Casal", descricao: "Sessão para casais com foco em momentos românticos e autênticos", preco: 350, duracao: 120 },
+        { id: 2, nome: "Sessão Familiar", descricao: "Sessão com toda a família, capturando momentos especiais juntos", preco: 400, duracao: 120 },
+        { id: 3, nome: "Sessão Casamento", descricao: "Cobertura completa do seu dia especial com abordagem artística", preco: 1500, duracao: 480 },
+        { id: 4, nome: "Sessão Newborn", descricao: "Sessão dedicada com recém-nascidos em estúdio climatizado", preco: 280, duracao: 90 }
+      ];
+      localStorage.setItem('avelarServicos', JSON.stringify(servicos));
+    }
+    renderizarServicos();
+  }
+
+  function renderizarServicos() {
+    const container = document.getElementById('servicos-grid');
+    if (!container) return;
+    
+    container.innerHTML = servicos.map(s => `
+      <div class="servico-option" data-id="${s.id}">
+        <div class="servico-header">
+          <span class="servico-nome">${s.nome}</span>
+          <span class="servico-preco">R$ ${s.preco.toFixed(2)}</span>
+        </div>
+        <div class="servico-descricao">${s.descricao}</div>
+        <div class="servico-duracao">${s.duracao} min</div>
+      </div>
+    `).join('');
+
+    // Adicionar evento de clique nos serviços
+    document.querySelectorAll('.servico-option').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.servico-option').forEach(opt => opt.classList.remove('selecionado'));
+        el.classList.add('selecionado');
+        servicoSelecionadoId = parseInt(el.getAttribute('data-id'));
+        document.getElementById('servico-selecionado').value = servicoSelecionadoId;
+      });
+    });
+  }
+
+  function configurarHorarios() {
+    const botoes = document.querySelectorAll('.horario-btn');
+    botoes.forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.horario-btn').forEach(b => b.classList.remove('selecionado'));
+        this.classList.add('selecionado');
+        horarioSelecionado = this.getAttribute('data-horario');
+        document.getElementById('horario-selecionado').value = horarioSelecionado;
+      });
+    });
+  }
+
+  function mostrarSucesso(msg) {
+    const div = document.getElementById('mensagem-sucesso');
+    div.innerHTML = msg;
+    div.style.display = 'block';
+    setTimeout(() => div.style.display = 'none', 5000);
+  }
+
+  function mostrarErro(msg) {
+    const div = document.getElementById('mensagem-erro');
+    div.innerHTML = msg;
+    div.style.display = 'block';
+    setTimeout(() => div.style.display = 'none', 5000);
+  }
+
+  // Submissão do formulário
+  document.getElementById('form-agendamento')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const servicoId = document.getElementById('servico-selecionado').value;
+    const data = document.getElementById('data-sessao').value;
+    const horario = document.getElementById('horario-selecionado').value;
+    const nome = document.getElementById('nome-cliente').value;
+    const email = document.getElementById('email-cliente').value;
+    const telefone = document.getElementById('telefone-cliente').value;
+    
+    if (!servicoId) { mostrarErro('Por favor, selecione um serviço.'); return; }
+    if (!data) { mostrarErro('Por favor, selecione uma data.'); return; }
+    if (!horario) { mostrarErro('Por favor, selecione um horário.'); return; }
+    if (!nome) { mostrarErro('Por favor, digite seu nome.'); return; }
+    if (!email) { mostrarErro('Por favor, digite seu email.'); return; }
+    if (!telefone) { mostrarErro('Por favor, digite seu telefone.'); return; }
+    
+    const servico = servicos.find(s => s.id == servicoId);
+    const dataFormatada = new Date(data).toLocaleDateString('pt-BR');
+    
+    const agendamento = {
+      id: Date.now(),
+      cliente: nome,
+      email: email,
+      telefone: telefone,
+      servico: servico.nome,
+      data: dataFormatada,
+      dataOriginal: data,
+      horario: horario,
+      status: 'pendente',
+      criadoEm: new Date().toISOString()
+    };
+    
+    // Salvar agendamento
+    let agendamentos = [];
+    const saved = localStorage.getItem('avelarAgendamentos');
+    if (saved) agendamentos = JSON.parse(saved);
+    agendamentos.push(agendamento);
+    localStorage.setItem('avelarAgendamentos', JSON.stringify(agendamentos));
+    
+    // Também salvar no dadosAdmin do admin
+    let adminData = localStorage.getItem('avelarAdminData');
+    if (adminData) {
+      const data = JSON.parse(adminData);
+      data.agendamentos = data.agendamentos || [];
+      data.agendamentos.push(agendamento);
+      localStorage.setItem('avelarAdminData', JSON.stringify(data));
+    }
+    
+    mostrarSucesso(`✅ Agendamento enviado com sucesso!<br><strong>${nome}</strong>, você receberá uma confirmação no email <strong>${email}</strong>.`);
+    
+    // Resetar formulário
+    document.getElementById('form-agendamento').reset();
+    document.getElementById('servico-selecionado').value = '';
+    document.getElementById('horario-selecionado').value = '';
+    document.querySelectorAll('.servico-option').forEach(opt => opt.classList.remove('selecionado'));
+    document.querySelectorAll('.horario-btn').forEach(btn => btn.classList.remove('selecionado'));
+    servicoSelecionadoId = null;
+    horarioSelecionado = null;
+  });
+
+  // Menu mobile
+  document.addEventListener('DOMContentLoaded', () => {
+    carregarServicos();
+    configurarHorarios();
+    
+    // Data mínima = hoje
+    const hoje = new Date().toISOString().split('T')[0];
+    document.getElementById('data-sessao').min = hoje;
+    
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (toggle) {
+      toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+    }
+  });
+</script>
+</body>
+</html>

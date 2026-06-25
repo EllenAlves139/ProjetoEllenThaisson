@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo - Avelar Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f0eb;
+      color: #2c2a27;
+    }
+
+    /* Layout com menu lateral */
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Menu lateral */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid #e6dfd8;
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #f0e5da;
+    }
+
+    .sidebar-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #2c2a27;
+    }
+
+    .sidebar-logo p {
+      font-size: 0.7rem;
+      color: #b28b6f;
+      margin-top: 0.3rem;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #4a3b32;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-menu button:hover {
+      background: #fefaf5;
+    }
+
+    .sidebar-menu button.ativo {
+      background: #b28b6f;
+      color: white;
+    }
+
+    .badge-menu {
+      background: #e6dfd8;
+      color: #4a3b32;
+      border-radius: 20px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .sidebar-menu button.ativo .badge-menu {
+      background: rgba(255,255,255,0.3);
+      color: white;
+    }
+
+    .sidebar-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #f0e5da;
+    }
+
+    .btn-sair {
+      width: 100%;
+      background: #e6dfd8;
+      color: #4a3b32;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-sair:hover {
+      background: #dccfc4;
+    }
+
+    /* Conteúdo principal */
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .card-painel {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card-painel h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #4a3b32;
+    }
+
+    .card-painel h3 {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 1rem;
+      color: #b28b6f;
+    }
+
+    /* Cards de estatísticas */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #fefaf5;
+      border-radius: 20px;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1px solid #e6dfd8;
+    }
+
+    .stat-card h4 {
+      font-size: 0.85rem;
+      color: #7f6b5a;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b28b6f;
+    }
+
+    /* Tabelas */
+    .tabela {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabela th, .tabela td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #e6dfd8;
+    }
+
+    .tabela th {
+      color: #7f6b5a;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .status-pendente { background: #fff3e0; color: #c47d2e; }
+    .status-confirmado { background: #e0f5e8; color: #2e7d5e; }
+    .status-cancelado { background: #ffe0e0; color: #c2410c; }
+
+    .estrelas {
+      color: #ffc107;
+      letter-spacing: 2px;
+    }
+
+    /* Formulários */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #4a3b32;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e6dfd8;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      background: #fefcf8;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #b28b6f;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    button {
+      background: #b28b6f;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-right: 0.5rem;
+    }
+
+    button:hover {
+      filter: brightness(0.9);
+    }
+
+    .btn-warning {
+      background: #dc3545;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+    }
+
+    /* Pré-visualização do manifesto */
+    .preview-box {
+      background: #fefaf5;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      border-left: 4px solid #b28b6f;
+    }
+
+    .preview-box h4 {
+      color: #b28b6f;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Lista de fotos do carrossel */
+    .carrossel-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .carrossel-item {
+      position: relative;
+      width: 120px;
+    }
+
+    .carrossel-item img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .carrossel-item button {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #dc3545;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    /* Tela de login */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f0eb 0%, #e8dfd7 100%);
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .erro-mensagem {
+      background: #fef2f0;
+      color: #c2410c;
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- Tela de Login -->
+  <div id="tela-login" class="login-container">
+    <div class="login-card">
+      <h2>Avelar</h2>
+      <p style="color: #b28b6f; margin-bottom: 1.5rem;">Painel Administrativo</p>
+      <input type="password" id="senha-admin" placeholder="Digite sua senha" style="width:100%; padding:0.8rem; border-radius:16px; border:1px solid #e6dfd8;">
+      <button onclick="fazerLogin()" style="width: 100%; margin-top: 1rem;">Entrar</button>
+      <div id="erro-mensagem" class="erro-mensagem">⚠️ Senha incorreta. Tente novamente.</div>
+    </div>
+  </div>
+
+  <!-- Painel Principal -->
+  <div id="tela-painel" style="display: none;">
+    <div class="admin-layout">
+      <!-- Menu Lateral -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <h1>Avelar</h1>
+          <p>fotografia autoral</p>
+        </div>
+        <ul class="sidebar-menu">
+          <li><button class="menu-btn" data-tab="agendamentos">📅 Agendamentos <span class="badge-menu" id="badge-pendentes">0</span></button></li>
+          <li><button class="menu-btn" data-tab="servicos">💼 Serviços</button></li>
+          <li><button class="menu-btn" data-tab="albuns">📸 Álbuns</button></li>
+          <li><button class="menu-btn" data-tab="categorias">🏷️ Categorias</button></li>
+          <li><button class="menu-btn" data-tab="depoimentos">💬 Depoimentos</button></li>
+          <li><button class="menu-btn" data-tab="carrossel">🎠 Carrossel</button></li>
+          <li><button class="menu-btn" data-tab="manifesto">📜 Manifesto</button></li>
+          <li><button class="menu-btn" data-tab="sobre">👤 Sobre</button></li>
+          <li><button class="menu-btn" data-tab="mensagens">✉️ Mensagens</button></li>
+          <li><button class="menu-btn" data-tab="novo-servico">➕ Novo Serviço</button></li>
+          <li><button class="menu-btn" data-tab="novo-album">➕ Novo Álbum</button></li>
+        </ul>
+        <div class="sidebar-footer">
+          <button class="btn-sair" onclick="fazerLogout()">Sair</button>
+        </div>
+      </aside>
+
+      <!-- Conteúdo Principal -->
+      <main class="main-content">
+        
+        <!-- ==================== ABA: AGENDAMENTOS ==================== -->
+        <div id="tab-agendamentos" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>📅 Agendamentos</h2>
+            <div class="stats-grid">
+              <div class="stat-card"><h4>Pendentes</h4><div class="stat-number" id="stat-pendentes">0</div></div>
+              <div class="stat-card"><h4>Confirmados</h4><div class="stat-number" id="stat-confirmados">0</div></div>
+              <div class="stat-card"><h4>Cancelados</h4><div class="stat-number" id="stat-cancelados">0</div></div>
+            </div>
+            <table class="tabela">
+              <thead>
+                <tr><th>Cliente</th><th>Serviço</th><th>Data/Hora</th><th>Telefone</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="lista-agendamentos"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: SERVIÇOS ==================== -->
+        <div id="tab-servicos" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>💼 Gerenciar Serviços</h2>
+            <div id="lista-servicos"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: ÁLBUNS ==================== -->
+        <div id="tab-albuns" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>📸 Gerenciar Álbuns</h2>
+            <table class="tabela">
+              <thead><tr><th>Título</th><th>Categoria</th><th>PIN</th><th>Ações</th></tr></thead>
+              <tbody id="lista-albuns"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: CATEGORIAS ==================== -->
+        <div id="tab-categorias" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>🏷️ Gerenciar Categorias</h2>
+            <button onclick="abrirModalCategoria()" style="margin-bottom: 1rem;">+ Nova Categoria</button>
+            <table class="tabela">
+              <thead><tr><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+              <tbody id="lista-categorias"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: DEPOIMENTOS ==================== -->
+        <div id="tab-depoimentos" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>💬 Depoimentos</h2>
+            <p style="margin-bottom: 1rem;">Os clientes podem enviar depoimentos através da página pública. Aqui você pode revisar e deletar depoimentos.</p>
+            <table class="tabela">
+              <thead><tr><th>Cliente</th><th>Depoimento</th><th>Classificação</th><th>Ações</th></tr></thead>
+              <tbody id="lista-depoimentos"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: CARROSSEL ==================== -->
+        <div id="tab-carrossel" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>🎠 Carrossel da Home</h2>
+            <div class="carrossel-lista" id="carrossel-lista"></div>
+            <hr style="margin: 1.5rem 0;">
+            <h3>Adicionar Foto ao Carrossel</h3>
+            <div class="form-group">
+              <label>URL da Foto</label>
+              <input type="text" id="nova-foto-url" placeholder="https://exemplo.com/foto.jpg">
+            </div>
+            <div class="form-group">
+              <label>Nome da Foto (opcional)</label>
+              <input type="text" id="nova-foto-nome" placeholder="Ex: Foto Destaque 1">
+            </div>
+            <div class="form-group">
+              <label>Descrição (Alt)</label>
+              <input type="text" id="nova-foto-alt" placeholder="Descrição para acessibilidade">
+            </div>
+            <button onclick="adicionarFotoCarrossel()">Publicar Foto</button>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: MANIFESTO ==================== -->
+        <div id="tab-manifesto" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>📜 Editar Manifesto Artístico</h2>
+            <p>Customize o manifesto que aparece na página inicial do site.</p>
+            <div class="form-group">
+              <label>Título</label>
+              <input type="text" id="manifesto-titulo" value="Manifesto Artístico">
+            </div>
+            <div class="form-group">
+              <label>Primeiro Parágrafo</label>
+              <textarea id="manifesto-p1" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Segundo Parágrafo</label>
+              <textarea id="manifesto-p2" rows="3"></textarea>
+            </div>
+            <button onclick="salvarManifesto()">Salvar Manifesto</button>
+            
+            <div class="preview-box">
+              <h4>Pré-visualização</h4>
+              <div id="preview-manifesto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: SOBRE ==================== -->
+        <div id="tab-sobre" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>👤 Editar Sobre</h2>
+            <div class="form-group">
+              <label>Texto da página Sobre</label>
+              <textarea id="sobre-texto" rows="8"></textarea>
+            </div>
+            <div class="form-group">
+              <label>URL da sua foto</label>
+              <input type="text" id="sobre-foto-url">
+            </div>
+            <button onclick="salvarSobre()">Salvar</button>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: MENSAGENS ==================== -->
+        <div id="tab-mensagens" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>✉️ Mensagens de Contato</h2>
+            <p>Funcionalidade em desenvolvimento. Aqui você verá as mensagens de contato recebidas.</p>
+            <table class="tabela">
+              <thead><tr><th>Nome</th><th>Email</th><th>Mensagem</th><th>Data</th><th>Ações</th></tr></thead>
+              <tbody id="lista-mensagens"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: NOVO SERVIÇO ==================== -->
+        <div id="tab-novo-servico" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>➕ Novo Serviço</h2>
+            <div class="form-group"><label>Nome do Serviço *</label><input type="text" id="servico-nome" placeholder="Ex: Sessão de Retratos"></div>
+            <div class="form-group"><label>Descrição</label><textarea id="servico-desc" rows="3" placeholder="Descreva o serviço..."></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label>Preço (R$) *</label><input type="number" id="servico-preco" step="0.01" value="0.00"></div>
+              <div class="form-group"><label>Duração (minutos) *</label><input type="number" id="servico-duracao" value="60"></div>
+            </div>
+            <button onclick="adicionarServico()">Criar Serviço</button>
+          </div>
+        </div>
+
+        <!-- ==================== ABA: NOVO ÁLBUM ==================== -->
+        <div id="tab-novo-album" class="tab-content" style="display: none;">
+          <div class="card-painel">
+            <h2>➕ Criar Novo Álbum</h2>
+            <div class="form-group"><label>Título do álbum</label><input type="text" id="album-titulo"></div>
+            <div class="form-group"><label>Subtítulo</label><input type="text" id="album-subtitulo"></div>
+            <div class="form-group"><label>URL da capa</label><input type="text" id="album-capa"></div>
+            <div class="form-group"><label>Selecione uma categoria</label><select id="album-categoria"></select></div>
+            <button onclick="adicionarAlbum()">Criar Álbum</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Nova Categoria (simples) -->
+<div id="modal-categoria" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:1000;">
+  <div style="background:white; border-radius:24px; padding:2rem; max-width:500px; width:90%;">
+    <h3>Nova Categoria</h3>
+    <div class="form-group"><label>Nome da categoria</label><input type="text" id="modal-cat-nome"></div>
+    <div class="form-group"><label>Descrição (opcional)</label><textarea id="modal-cat-desc" rows="2"></textarea></div>
+    <button onclick="salvarCategoriaModal()">Criar Categoria</button>
+    <button onclick="fecharModalCategoria()" class="btn-secondary">Cancelar</button>
+  </div>
+</div>
+
+<script>
+  // ============== DADOS PADRÃO ==============
+  let dadosAdmin = {
+    servicos: [],
+    albuns: [],
+    categorias: ["Ensaios", "Casamentos", "Família", "Newborn"],
+    categoriasDesc: { "Ensaios": "Fotos de ensaios profissionais", "Casamentos": "Cobertura de casamentos", "Família": "Sessões familiares", "Newborn": "Recém-nascidos" },
+    depoimentos: [],
+    fotosCarrossel: [],
+    manifesto: { titulo: "Manifesto Artístico", p1: "Acredito que cada momento é uma obra de arte esperando para ser capturada. Minha missão é registrar a autenticidade, a emoção e a beleza dos seus momentos mais especiais.", p2: "Com uma abordagem romântica e sensível, busco criar imagens que transcendem o tempo, tornando-se heranças visuais para as gerações futuras." },
+    sobre: { texto: "Sou uma fotógrafa apaixonada por histórias reais e emoções genuínas. Acredito que cada clique é um convite para eternizar sentimentos – a cumplicidade de um casal, a alegria de uma criança, o abraço apertado de uma família.", fotoUrl: "https://picsum.photos/id/64/400/500" },
+    agendamentos: [],
+    mensagens: []
+  };
+  let nextId = { servico: 5, album: 3, depoimento: 3 };
+
+  function carregarDoLocalStorage() {
+    const saved = localStorage.getItem('avelarAdminData');
+    if (saved) {
+      dadosAdmin = JSON.parse(saved);
+    } else {
+      // Dados de exemplo
+      dadosAdmin.servicos = [
+        { id: 1, nome: "Sessão de Casal", descricao: "Sessão para casais com foco em momentos românticos e autênticos", preco: 350.00, duracao: 120 },
+        { id: 2, nome: "Sessão Familiar", descricao: "Sessão com toda a família, capturando momentos especiais juntos", preco: 400.00, duracao: 120 },
+        { id: 3, nome: "Sessão Casamento", descricao: "Cobertura completa do seu dia especial com abordagem artística", preco: 1500.00, duracao: 480 },
+        { id: 4, nome: "Sessão Newborn", descricao: "Sessão delicada com recém-nascidos em estúdio climatizado", preco: 280.00, duracao: 90 }
+      ];
+      dadosAdmin.albuns = [
+        { id: 1, titulo: "Aniversário da Sofia", categoria: "Sem categoria", pin: "3048" },
+        { id: 2, titulo: "Ensaio de casamento", categoria: "Sem categoria", pin: "3368" }
+      ];
+      dadosAdmin.depoimentos = [
+        { id: 1, cliente: "Maria Silva", texto: "Fotos lindas e profissionais!", rating: 5 },
+        { id: 2, cliente: "João Santos", texto: "Atendimento impecável, fotos maravilhosas!", rating: 5 }
+      ];
+      dadosAdmin.fotosCarrossel = [
+        { url: "https://picsum.photos/id/15/1600/800", nome: "Casamento na praia", alt: "Casal na praia" },
+        { url: "https://picsum.photos/id/22/1600/800", nome: "Ensaio romântico", alt: "Casal ao pôr do sol" }
+      ];
+      dadosAdmin.agendamentos = [
+        { id: 1, cliente: "ELLEN ALVES CANUTO DE MELO", servico: "Sessão de Casal", email: "0001162817@senaimagaluno.com.br", data: "2026-06-17T11:00", telefone: "32998372504", status: "pendente", observacoes: "vvzdf" },
+        { id: 2, cliente: "Test Client", servico: "Serviço desconhecido", email: "test@example.com", data: "2026-07-15T07:00", telefone: "123456789", status: "pendente", observacoes: "Test booking" }
+      ];
+      salvarNoLocalStorage();
+    }
+    atualizarContadores();
+  }
+
+  function salvarNoLocalStorage() {
+    localStorage.setItem('avelarAdminData', JSON.stringify(dadosAdmin));
+    atualizarContadores();
+  }
+
+  function atualizarContadores() {
+    const pendentes = dadosAdmin.agendamentos.filter(a => a.status === 'pendente').length;
+    const confirmados = dadosAdmin.agendamentos.filter(a => a.status === 'confirmado').length;
+    const cancelados = dadosAdmin.agendamentos.filter(a => a.status === 'cancelado').length;
+    document.getElementById('stat-pendentes') && (document.getElementById('stat-pendentes').innerText = pendentes);
+    document.getElementById('stat-confirmados') && (document.getElementById('stat-confirmados').innerText = confirmados);
+    document.getElementById('stat-cancelados') && (document.getElementById('stat-cancelados').innerText = cancelados);
+    const badge = document.getElementById('badge-pendentes');
+    if (badge) badge.innerText = pendentes;
+  }
+
+  // ============== RENDERIZAÇÃO ==============
+  function renderizarAgendamentos() {
+    const tbody = document.getElementById('lista-agendamentos');
+    if (!tbody) return;
+    tbody.innerHTML = dadosAdmin.agendamentos.map(ag => `
+      <tr>
+        <td>${ag.cliente}</td>
+        <td>${ag.servico}</td>
+        <td>${new Date(ag.data).toLocaleString('pt-BR')}</td>
+        <td>${ag.telefone}</td>
+        <td><span class="status status-${ag.status}">${ag.status === 'pendente' ? 'Pendente' : ag.status === 'confirmado' ? 'Confirmado' : 'Cancelado'}</span></td>
+        <td>
+          <button onclick="mudarStatusAgendamento(${ag.id}, 'confirmado')">✓ Confirmar</button>
+          <button class="btn-warning" onclick="mudarStatusAgendamento(${ag.id}, 'cancelado')">✗ Cancelar</button>
+        </td>
+      </tr>
+    `).join('');
+    atualizarContadores();
+  }
+
+  function mudarStatusAgendamento(id, novoStatus) {
+    const ag = dadosAdmin.agendamentos.find(a => a.id === id);
+    if (ag) ag.status = novoStatus;
+    salvarNoLocalStorage();
+    renderizarAgendamentos();
+  }
+
+  function renderizarServicos() {
+    const container = document.getElementById('lista-servicos');
+    if (!container) return;
+    container.innerHTML = dadosAdmin.servicos.map(s => `
+      <div style="background:#fefaf5; border-radius:16px; padding:1rem; margin-bottom:1rem; border:1px solid #e6dfd8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <strong style="font-size:1.1rem;">${s.nome}</strong>
+          <span><strong>R$ ${s.preco.toFixed(2)}</strong>  •  ${s.duracao} min</span>
+        </div>
+        <p style="margin:0.5rem 0; color:#7f6b5a;">${s.descricao}</p>
+        <div>
+          <button onclick="editarServico(${s.id})">✏️ Editar</button>
+          <button class="btn-warning" onclick="excluirServico(${s.id})">🗑️ Excluir</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function adicionarServico() {
+    const nome = document.getElementById('servico-nome').value;
+    const descricao = document.getElementById('servico-desc').value;
+    const preco = parseFloat(document.getElementById('servico-preco').value);
+    const duracao = parseInt(document.getElementById('servico-duracao').value);
+    if (!nome) return alert('Digite o nome do serviço');
+    dadosAdmin.servicos.push({ id: nextId.servico++, nome, descricao, preco, duracao });
+    salvarNoLocalStorage();
+    renderizarServicos();
+    document.getElementById('servico-nome').value = '';
+    document.getElementById('servico-desc').value = '';
+    document.getElementById('servico-preco').value = '0.00';
+    document.getElementById('servico-duracao').value = '60';
+    alert('Serviço adicionado!');
+  }
+
+  function excluirServico(id) {
+    if (confirm('Excluir este serviço?')) {
+      dadosAdmin.servicos = dadosAdmin.servicos.filter(s => s.id !== id);
+      salvarNoLocalStorage();
+      renderizarServicos();
+    }
+  }
+
+  function editarServico(id) {
+    const servico = dadosAdmin.servicos.find(s => s.id === id);
+    if (!servico) return;
+    document.getElementById('servico-nome').value = servico.nome;
+    document.getElementById('servico-desc').value = servico.descricao;
+    document.getElementById('servico-preco').value = servico.preco;
+    document.getElementById('servico-duracao').value = servico.duracao;
+    excluirServico(id);
+    mudarAba('novo-servico');
+  }
+
+  function renderizarAlbuns() {
+    const tbody = document.getElementById('lista-albuns');
+    if (!tbody) return;
+    tbody.innerHTML = dadosAdmin.albuns.map(album => `
+      <tr>
+        <td>${album.titulo}</td>
+        <td>${album.categoria}</td>
+        <td>${album.pin || '---'}</td>
+        <td>
+          <button onclick="editarAlbum(${album.id})">✏️ Editar</button>
+          <button class="btn-warning" onclick="excluirAlbum(${album.id})">🗑️ Excluir</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function adicionarAlbum() {
+    const titulo = document.getElementById('album-titulo').value;
+    const subtitulo = document.getElementById('album-subtitulo').value;
+    const capa = document.getElementById('album-capa').value;
+    const categoria = document.getElementById('album-categoria').value;
+    if (!titulo) return alert('Digite o título do álbum');
+    dadosAdmin.albuns.push({ id: nextId.album++, titulo, subtitulo, capa, categoria, pin: Math.floor(Math.random() * 9000 + 1000) });
+    salvarNoLocalStorage();
+    renderizarAlbuns();
+    document.getElementById('album-titulo').value = '';
+    document.getElementById('album-subtitulo').value = '';
+    document.getElementById('album-capa').value = '';
+    alert('Álbum criado!');
+  }
+
+  function excluirAlbum(id) {
+    if (confirm('Excluir este álbum?')) {
+      dadosAdmin.albuns = dadosAdmin.albuns.filter(a => a.id !== id);
+      salvarNoLocalStorage();
+      renderizarAlbuns();
+    }
+  }
+
+  function editarAlbum(id) {
+    const album = dadosAdmin.albuns.find(a => a.id === id);
+    if (!album) return;
+    document.getElementById('album-titulo').value = album.titulo;
+    document.getElementById('album-subtitulo').value = album.subtitulo || '';
+    document.getElementById('album-capa').value = album.capa || '';
+    excluirAlbum(id);
+    mudarAba('novo-album');
+  }
+
+  function renderizarCategorias() {
+    const tbody = document.getElementById('lista-categorias');
+    if (!tbody) return;
+    tbody.innerHTML = dadosAdmin.categorias.map((cat, idx) => `
+      <tr>
+        <td>${cat}</td>
+        <td>${dadosAdmin.categoriasDesc[cat] || ''}</td>
+        <td><button class="btn-warning" onclick="excluirCategoria(${idx})">🗑️ Excluir</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function excluirCategoria(idx) {
+    dadosAdmin.categorias.splice(idx, 1);
+    salvarNoLocalStorage();
+    renderizarCategorias();
+  }
+
+  function salvarCategoriaModal() {
+    const nome = document.getElementById('modal-cat-nome').value;
+    const desc = document.getElementById('modal-cat-desc').value;
+    if (nome) {
+      dadosAdmin.categorias.push(nome);
+      dadosAdmin.categoriasDesc[nome] = desc;
+      salvarNoLocalStorage();
+      renderizarCategorias();
+    }
+    fecharModalCategoria();
+  }
+
+  function abrirModalCategoria() { document.getElementById('modal-categoria').style.display = 'flex'; }
+  function fecharModalCategoria() { document.getElementById('modal-categoria').style.display = 'none'; }
+
+  function renderizarDepoimentos() {
+    const tbody = document.getElementById('lista-depoimentos');
+    if (!tbody) return;
+    tbody.innerHTML = dadosAdmin.depoimentos.map(d => `
+      <tr>
+        <td>${d.cliente}</td>
+        <td>${d.texto}</td>
+        <td><span class="estrelas">${'★'.repeat(d.rating)}${'☆'.repeat(5-d.rating)}</span></td>
+        <td><button class="btn-warning" onclick="excluirDepoimento(${d.id})">🗑️ Excluir</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function excluirDepoimento(id) {
+    dadosAdmin.depoimentos = dadosAdmin.depoimentos.filter(d => d.id !== id);
+    salvarNoLocalStorage();
+    renderizarDepoimentos();
+  }
+
+  function renderizarCarrossel() {
+    const container = document.getElementById('carrossel-lista');
+    if (!container) return;
+    container.innerHTML = dadosAdmin.fotosCarrossel.map((f, idx) => `
+      <div class="carrossel-item">
+        <img src="${f.url}" alt="${f.alt || ''}">
+        <button onclick="removerFotoCarrossel(${idx})">✕</button>
+        <div style="font-size:0.7rem; margin-top:0.3rem;">${f.nome || ''}</div>
+      </div>
+    `).join('');
+  }
+
+  function adicionarFotoCarrossel() {
+    const url = document.getElementById('nova-foto-url').value;
+    if (!url) return alert('Digite a URL da foto');
+    dadosAdmin.fotosCarrossel.push({ url, nome: document.getElementById('nova-foto-nome').value, alt: document.getElementById('nova-foto-alt').value });
+    salvarNoLocalStorage();
+    renderizarCarrossel();
+    document.getElementById('nova-foto-url').value = '';
+    document.getElementById('nova-foto-nome').value = '';
+    document.getElementById('nova-foto-alt').value = '';
+  }
+
+  function removerFotoCarrossel(idx) {
+    dadosAdmin.fotosCarrossel.splice(idx, 1);
+    salvarNoLocalStorage();
+    renderizarCarrossel();
+  }
+
+  function carregarManifesto() {
+    document.getElementById('manifesto-p1').value = dadosAdmin.manifesto.p1;
+    document.getElementById('manifesto-p2').value = dadosAdmin.manifesto.p2;
+    atualizarPreviewManifesto();
+  }
+
+  function atualizarPreviewManifesto() {
+    const p1 = document.getElementById('manifesto-p1').value;
+    const p2 = document.getElementById('manifesto-p2').value;
+    document.getElementById('preview-manifesto').innerHTML = `<p>${p1}</p><p>${p2}</p>`;
+  }
+
+  function salvarManifesto() {
+    dadosAdmin.manifesto.p1 = document.getElementById('manifesto-p1').value;
+    dadosAdmin.manifesto.p2 = document.getElementById('manifesto-p2').value;
+    salvarNoLocalStorage();
+    alert('Manifesto salvo!');
+  }
+
+  function carregarSobre() {
+    document.getElementById('sobre-texto').value = dadosAdmin.sobre.texto;
+    document.getElementById('sobre-foto-url').value = dadosAdmin.sobre.fotoUrl;
+  }
+
+  function salvarSobre() {
+    dadosAdmin.sobre.texto = document.getElementById('sobre-texto').value;
+    dadosAdmin.sobre.fotoUrl = document.getElementById('sobre-foto-url').value;
+    salvarNoLocalStorage();
+    alert('Sobre salvo!');
+  }
+
+  function renderizarMensagens() {
+    const tbody = document.getElementById('lista-mensagens');
+    if (!tbody) return;
+    tbody.innerHTML = dadosAdmin.mensagens.map(m => `
+      <tr>
+        <td>${m.nome}</td>
+        <td>${m.email}</td>
+        <td>${m.mensagem}</td>
+        <td>${new Date(m.data).toLocaleString('pt-BR')}</td>
+        <td><button class="btn-warning" onclick="excluirMensagem(${m.id})">🗑️</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function excluirMensagem(id) {
+    dadosAdmin.mensagens = dadosAdmin.mensagens.filter(m => m.id !== id);
+    salvarNoLocalStorage();
+    renderizarMensagens();
+  }
+
+  function atualizarCategoriasSelect() {
+    const select = document.getElementById('album-categoria');
+    if (select) {
+      select.innerHTML = dadosAdmin.categorias.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+    }
+  }
+
+  // ============== NAVEGAÇÃO ==============
+  function mudarAba(abaId) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+    const tabEl = document.getElementById(`tab-${abaId}`);
+    if (tabEl) tabEl.style.display = 'block';
+    document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('ativo'));
+    const btnAtivo = document.querySelector(`.menu-btn[data-tab="${abaId}"]`);
+    if (btnAtivo) btnAtivo.classList.add('ativo');
+    
+    if (abaId === 'servicos') renderizarServicos();
+    if (abaId === 'albuns') renderizarAlbuns();
+    if (abaId === 'categorias') renderizarCategorias();
+    if (abaId === 'depoimentos') renderizarDepoimentos();
+    if (abaId === 'carrossel') renderizarCarrossel();
+    if (abaId === 'manifesto') carregarManifesto();
+    if (abaId === 'sobre') carregarSobre();
+    if (abaId === 'agendamentos') renderizarAgendamentos();
+    if (abaId === 'mensagens') renderizarMensagens();
+    if (abaId === 'novo-album') atualizarCategoriasSelect();
+  }
+
+  // ============== LOGIN ==============
+  function fazerLogin() {
+    const senha = document.getElementById('senha-admin').value;
+    if (senha === 'admin123') {
+      document.getElementById('tela-login').style.display = 'none';
+      document.getElementById('tela-painel').style.display = 'block';
+      carregarDoLocalStorage();
+      renderizarServicos();
+      renderizarAlbuns();
+      renderizarCategorias();
+      renderizarDepoimentos();
+      renderizarCarrossel();
+      renderizarAgendamentos();
+      renderizarMensagens();
+      carregarManifesto();
+      carregarSobre();
+      mudarAba('agendamentos');
+    } else {
+      document.getElementById('erro-mensagem').style.display = 'block';
+      setTimeout(() => document.getElementById('erro-mensagem').style.display = 'none', 3000);
+    }
+  }
+
+  function fazerLogout() {
+    document.getElementById('tela-login').style.display = 'flex';
+    document.getElementById('tela-painel').style.display = 'none';
+    document.getElementById('senha-admin').value = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.classList && e.target.classList.contains('menu-btn')) {
+      const aba = e.target.getAttribute('data-tab');
+      if (aba) mudarAba(aba);
+    }
+  });
+
+  document.getElementById('manifesto-p1')?.addEventListener('input', atualizarPreviewManifesto);
+  document.getElementById('manifesto-p2')?.addEventListener('input', atualizarPreviewManifesto);
+
+  carregarDoLocalStorage();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "imagens/albuns"
+public_folder: "/imagens/albuns"
+
+collections:
+  - name: "albuns"
+    label: "Álbuns"
+    folder: "content/albuns"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "ID", name: "id", widget: "number", default: 1 }
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Data", name: "data", widget: "string", default: "Mês, Ano" }
+      - { label: "Categoria", name: "categoria", widget: "select", options: ["ensaio", "casamento", "familia", "gestante", "infantil"] }
+      - { label: "Destaque na home", name: "destaque", widget: "boolean", default: false }
+      - { label: "Ordem", name: "ordem", widget: "number", default: 999 }
+      - { label: "Capa", name: "capa", widget: "image" }
+      - label: "Fotos"
+        name: "fotos"
+        widget: "list"
+        field: { label: "Foto", name: "foto", widget: "image" }
+
+  - name: "configuracoes"
+    label: "Configurações"
+    files:
+      - name: "carrossel"
+        label: "Carrossel"
+        file: "content/carrossel.json"
+        fields:
+          - label: "Fotos"
+            name: "fotosCarrossel"
+            widget: "list"
+            field: { label: "Imagem", name: "imagem", widget: "image" }

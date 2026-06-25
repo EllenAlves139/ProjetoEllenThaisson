@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depoimentos - Avelar Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fefcf8; color: #2c2a27; line-height: 1.5; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    header {
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(254, 252, 248, 0.98);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid #f0e5da;
+    }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo a { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 500; color: #2c2a27; text-decoration: none; }
+    .logo a:hover { opacity: 0.7; }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav a { text-decoration: none; color: #4a3b32; font-weight: 450; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: #b28b6f; }
+    .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; }
+    .depoimentos-section { padding: 4rem 0; text-align: center; }
+    .depoimentos-section h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 2rem; color: #4a3b32; }
+    .depoimentos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+    .depoimento-card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid #e6dfd8; }
+    .depoimento-texto { font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; font-style: italic; }
+    .depoimento-cliente { font-weight: 600; color: #b28b6f; }
+    .estrelas { color: #ffc107; margin-top: 0.5rem; }
+    footer { background: #1e1b19; color: #bcafa4; text-align: center; padding: 2rem 0; margin-top: 3rem; }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      nav ul { display: none; flex-direction: column; background: white; position: absolute; top: 70px; left: 0; width: 100%; padding: 1.5rem; }
+      nav ul.show { display: flex; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo"><a href="index.html">Avelar</a></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html" class="active">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="depoimentos-section">
+    <div class="container">
+      <h2>O que dizem meus clientes</h2>
+      <div class="depoimentos-grid" id="depoimentos-grid">
+        <p>Carregando depoimentos...</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><p>&copy; 2025 Avelar Fotografia • Alma romântica em cada clique</p></div>
+</footer>
+
+<script>
+  function carregarDepoimentos() {
+    const saved = localStorage.getItem('avelarAdminData');
+    let depoimentos = [];
+    if (saved) {
+      const data = JSON.parse(saved);
+      depoimentos = data.depoimentos || [];
+    } else {
+      depoimentos = [
+        { cliente: "Maria Silva", texto: "Fotos lindas e profissionais!", rating: 5 },
+        { cliente: "João Santos", texto: "Atendimento impecável, fotos maravilhosas!", rating: 5 }
+      ];
+    }
+    const container = document.getElementById('depoimentos-grid');
+    if (depoimentos.length === 0) {
+      container.innerHTML = '<p>Nenhum depoimento cadastrado ainda.</p>';
+      return;
+    }
+    container.innerHTML = depoimentos.map(d => `
+      <div class="depoimento-card">
+        <div class="depoimento-texto">"${d.texto}"</div>
+        <div class="depoimento-cliente">— ${d.cliente}</div>
+        <div class="estrelas">${'★'.repeat(d.rating)}${'☆'.repeat(5-d.rating)}</div>
+      </div>
+    `).join('');
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    carregarDepoimentos();
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (toggle) toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álbum - Avelar Fotografia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Avelar</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="album-header" id="album-header">
+    <div class="container">
+      <h2 id="album-titulo"></h2>
+      <p id="album-data"></p>
+      <div class="categoria-badge" id="album-categoria"></div>
+    </div>
+  </section>
+
+  <section class="galeria-fotos">
+    <div class="container">
+      <div class="grid-fotos" id="grid-fotos"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container"><p>&copy; 2025 Avelar Fotografia</p><div class="social"><a href="#">Instagram</a></div></div></footer>
+
+<script src="js/dados.js"></script>
+<script src="js/album.js"></script>
+</body>
+</html>

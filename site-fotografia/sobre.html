@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - Avelar Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8;
+      color: #2c2a27;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .logo a, .assinatura {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    header {
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(254, 252, 248, 0.96);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #e6dfd8;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: #2c2a27;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .logo a:hover {
+      color: #b28b6f;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4a3b32;
+      font-weight: 450;
+      font-size: 1rem;
+      transition: color 0.2s, border-bottom 0.2s;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: #b28b6f;
+      border-bottom-color: #b28b6f;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #4a3b32;
+    }
+    .sobre {
+      padding: 4rem 0;
+      background: #fefaf5;
+      min-height: calc(100vh - 200px);
+    }
+    .sobre h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #4a3b32;
+    }
+    .sobre-conteudo {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sobre-texto {
+      flex: 2;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #2c2a27;
+    }
+    .sobre-texto p {
+      margin-bottom: 1.2rem;
+    }
+    .assinatura {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      margin-top: 2rem;
+      color: #b28b6f;
+    }
+    .sobre-foto {
+      flex: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 25px -10px rgba(0,0,0,0.1);
+      background: #e8dfd7;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sobre-foto img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    footer {
+      background: #1e1b19;
+      color: #bcafa4;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.98);
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        backdrop-filter: blur(8px);
+      }
+      nav ul.show {
+        display: flex;
+      }
+      .sobre-conteudo {
+        flex-direction: column;
+      }
+      .sobre-foto {
+        order: -1;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Avelar</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sobre">
+    <div class="container">
+      <h2>Sobre mim</h2>
+      <div class="sobre-conteudo">
+        <div class="sobre-texto">
+          <p>Sou uma fotógrafa apaixonada por histórias reais e emoções genuínas. Acredito que cada clique é um convite para eternizar sentimentos – a cumplicidade de um casal, a alegria de uma criança, o abraço apertado de uma família.</p>
+          <p>Meu trabalho combina a sensibilidade do olhar feminino com a técnica apurada, resultando em imagens que respiram delicadeza e verdade. Cada álbum é pensado como uma herança visual, algo que atravessa gerações.</p>
+          <p>Se você busca registros que vão além do óbvio, que contam a sua essência, está no lugar certo. Vamos criar memórias juntas?</p>
+          <p class="assinatura">Com afeto,<br>Avelar</p>
+        </div>
+        <div class="sobre-foto">
+          <img src="https://picsum.photos/id/64/400/500" alt="Avelar" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Avelar Fotografia • Alma romântica em cada clique</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (toggle) {
+      toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+    }
+  });
+</script>
+</body>
+</html>

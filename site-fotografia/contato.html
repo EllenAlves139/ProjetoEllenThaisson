@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato - Avelar Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8;
+      color: #2c2a27;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .logo a {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    header {
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(254, 252, 248, 0.96);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #e6dfd8;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: #2c2a27;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .logo a:hover {
+      color: #b28b6f;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4a3b32;
+      font-weight: 450;
+      font-size: 1rem;
+      transition: color 0.2s, border-bottom 0.2s;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: #b28b6f;
+      border-bottom-color: #b28b6f;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #4a3b32;
+    }
+    .contato-section {
+      padding: 4rem 0;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      min-height: calc(100vh - 200px);
+    }
+    .contato-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #4a3b32;
+    }
+    .contato-section p {
+      margin-bottom: 2rem;
+      color: #7f6b5a;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    input, textarea {
+      padding: 1rem;
+      border: 1px solid #dccfc4;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #b28b6f;
+      box-shadow: 0 0 0 2px rgba(178, 139, 111, 0.2);
+    }
+    .btn {
+      display: inline-block;
+      background: #b28b6f;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      margin: 0.5rem;
+      transition: 0.2s;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-whats {
+      background: #25D366;
+    }
+    .btn:hover {
+      filter: brightness(0.9);
+      transform: scale(1.02);
+    }
+    .whatsapp-contato {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e6dfd8;
+    }
+    footer {
+      background: #1e1b19;
+      color: #bcafa4;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.98);
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        backdrop-filter: blur(8px);
+      }
+      nav ul.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Avelar</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#albuns">Galeria</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="agendamento.html">Agendamento</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="admin-painel.html">Admin</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="contato-section">
+    <div class="container">
+      <h2>Vamos criar juntos?</h2>
+      <p>Preencha o formulário ou chame no WhatsApp. Respondo em até 24h.</p>
+      
+      <!-- ATENÇÃO: Troque 'seu-id-aqui' pelo seu ID do Formspree -->
+      <form action="https://formspree.io/f/seu-id-aqui" method="POST">
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu e-mail" required>
+        <textarea name="mensagem" rows="5" placeholder="Conte mais sobre a sessão desejada..."></textarea>
+        <button type="submit" class="btn">Enviar mensagem</button>
+      </form>
+      
+      <div class="whatsapp-contato">
+        <p>Ou fale direto pelo WhatsApp:</p>
+        <a href="https://wa.me/5511999999999" class="btn btn-whats" target="_blank">(11) 99999-9999</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Avelar Fotografia • Alma romântica em cada clique</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (toggle) {
+      toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+    }
+  });
+</script>
+</body>
+</html>
